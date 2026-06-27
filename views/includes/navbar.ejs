@@ -1,0 +1,60 @@
+<style>
+  .botton-search{
+    background-color: red;
+    color: #fff;
+    border-radius: 5rem;
+    padding: 0 1rem;
+    border: none;
+  }
+
+  .search-inp{
+    border-radius: 5rem;
+    padding: 0.5rem 1.25rem;
+    min-width: 280px;
+  }
+
+  .botton-search:hover{
+    background-color: darkred;
+    color:#fff;
+  }
+
+  .botton-search i{
+    display: inline;
+    margin-right: 0.5rem;
+  }
+
+  @media (max-width: 767px) {
+    .search-inp{ min-width: 140px; }
+  }
+</style>
+
+
+<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/listings"><i class="fa-regular fa-compass"></i></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <ul class="navbar-nav me-auto mb-2 mb-md-0">
+        <li class="nav-item"><a class="nav-link" href="/listings">Explore</a></li>
+      </ul>
+
+      <form class="d-flex mx-auto" role="search">
+        <input class="form-control me-2 search-inp" type="search" placeholder="Search Destination" aria-label="Search"/>
+        <button class="botton-search" type="submit"><i class="fa-solid fa-magnifying-glass"></i>Search</button>
+      </form>
+
+      <ul class="navbar-nav ms-auto mb-2 mb-md-0">
+        <li class="nav-item"><a class="nav-link" href="/listings/new">Airbnb your Home</a></li>
+        <% const currentUser = typeof currUser !== 'undefined' ? currUser : null; %>
+        <% if(!currentUser) { %>
+          <li class="nav-item"><a class="nav-link" href="/signup"><b>Sign Up</b></a></li>
+          <li class="nav-item"><a class="nav-link" href="/login"><b>Login</b></a></li>
+        <% } else { %>
+          <li class="nav-item"><a class="nav-link" href="/logout">Logout</a></li>
+        <% } %>
+      </ul>
+    </div>
+  </div>
+</nav>

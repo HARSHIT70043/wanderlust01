@@ -1,0 +1,22 @@
+<% const successMessages = typeof success !== 'undefined' && success ? success : []; %>
+<% const errorMessages = typeof error !== 'undefined' && error ? error : []; %>
+
+<% if(successMessages.length){ %>
+<div class="alert alert-success alert-dismissible fade show col-6 offset-3" role="alert">
+<%= successMessages %>
+ <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+<%}%>
+
+<% if(errorMessages.length){ %>
+<div class="alert alert-danger alert-dismissible fade show col-6 offset-3" role="alert">
+<%= errorMessages %>
+ <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+<%}%>
+
+
+
+
+
+
